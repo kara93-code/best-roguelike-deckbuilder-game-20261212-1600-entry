@@ -1,0 +1,88 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#160d0a;font-family:Georgia,'Times New Roman',serif;color:#f3e2c7}
+#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app{display:flex;height:100vh;background:radial-gradient(1100px 620px at 68% 18%,#5a2413 0%,#2c130c 52%,#160d0a 100%)}
+/* ---- left rail: the road ---- */
+#rail{width:214px;flex:0 0 214px;padding:14px 14px 10px;background:linear-gradient(180deg,rgba(20,10,6,.92),rgba(34,17,9,.94));border-right:2px solid #8a4b21;display:flex;flex-direction:column;gap:8px}
+#rail h1{font-size:27px;letter-spacing:2px;color:#ffb347;text-shadow:0 2px 0 #5a2413}
+#rail .tag{font-size:12.5px;line-height:1.35;color:#e8c99a;font-style:italic}
+#rail .counts{font-size:13px;color:#ffd9a0}
+.road{flex:1;display:flex;flex-direction:column-reverse;justify-content:space-between;padding:4px 0}
+.room{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#b98d5f}
+.room .dot{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:2px solid #8a4b21;background:#2c130c;display:grid;place-items:center;font-size:13px;color:#ffb347}
+.room.done{color:#8fce7a}.room.done .dot{border-color:#5d8a4a;background:#1e3316;color:#b6e79d}
+.room.now{color:#fff;font-weight:bold}.room.now .dot{border-color:#ffb347;background:#7a3410;box-shadow:0 0 12px #ff8c2e}
+.room.boss .dot{border-color:#c93b2e;color:#ff9a8a}
+.relics{font-size:12px;line-height:1.5;color:#c9a86a;border-top:1px solid #6b3a1a;padding-top:7px}
+/* ---- main column ---- */
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+#topbar{display:flex;align-items:center;gap:18px;padding:10px 18px;background:rgba(22,11,7,.85);border-bottom:2px solid #8a4b21;font-size:17px}
+#topbar b{color:#ffb347}
+#topbar .spacer{flex:1}
+.pill{border:1.5px solid #8a4b21;border-radius:999px;padding:3px 13px;background:#2c130c;white-space:nowrap}
+.pill.hp{color:#ff9a8a}.pill.gold{color:#ffd94d}
+#stage{flex:1;position:relative;padding:14px 22px 6px;overflow:hidden}
+#stage:before{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));pointer-events:none}
+.bankbanner{position:relative;z-index:3;text-align:center;font-size:21px;font-weight:bold;letter-spacing:.4px;color:#1c0e06;background:linear-gradient(90deg,#ff8c2e,#ffc44d,#ff8c2e);border-radius:10px;padding:7px 10px;box-shadow:0 4px 18px rgba(255,140,46,.45)}
+.bankbanner small{display:block;font-size:13px;font-weight:normal}
+.arena{position:relative;z-index:2;display:flex;align-items:flex-end;gap:26px;margin-top:16px}
+.hero{width:215px;text-align:center}
+.hero svg{width:168px;height:192px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.hero .name{font-size:19px;font-weight:bold;color:#ffd9a0}
+.bar{height:20px;border:2px solid #0d0603;border-radius:6px;background:#3a1512;overflow:hidden;position:relative;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c93b2e,#ff7a4d)}
+.bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:13.5px;font-weight:bold;color:#fff;text-shadow:0 1px 2px #000}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:13px;font-weight:bold;border-radius:6px;padding:2px 9px;background:#274b63;color:#bfe3ff;border:1px solid #6fb3dd}
+.chip.bad{background:#5a1e2e;color:#ffb3c2;border-color:#c95a74}
+.chip.good{background:#2e4d1e;color:#c9f0ae;border-color:#7ab85a}
+.foes{flex:1;display:flex;justify-content:center;gap:30px;align-items:flex-end}
+.foe{width:215px;text-align:center;cursor:pointer}
+.foe svg{width:158px;height:182px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.foe.dead{opacity:.25;filter:grayscale(1)}
+.foe .name{font-size:18px;font-weight:bold;color:#ffe2b8}
+.intent{display:inline-block;font-size:19px;font-weight:bold;color:#fff;background:#b3231a;border:2.5px solid #ffd94d;border-radius:10px;padding:5px 14px;box-shadow:0 0 14px rgba(255,60,40,.55);margin-bottom:4px}
+.intent.calm{background:#274b63;border-color:#9fd0f2;box-shadow:none}
+.intent.buff{background:#5a3a7a;border-color:#c9a6ff;box-shadow:none}
+.log{position:absolute;z-index:3;left:22px;bottom:4px;width:405px;font-size:12.5px;line-height:1.45;color:#e8c99a;background:rgba(16,8,5,.78);border:1px solid #6b3a1a;border-radius:9px;padding:8px 12px}
+.log b{color:#ffb347}
+/* ---- hand ---- */
+#handbar{display:flex;align-items:flex-end;gap:10px;padding:8px 18px 14px;background:linear-gradient(180deg,transparent,rgba(14,7,4,.92) 30%)}
+.energy{width:86px;flex:0 0 86px;text-align:center}
+.energy .orb{width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:33px;font-weight:bold;color:#1c0e06;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb347 55%,#e06a12);border:4px solid #7a3410;box-shadow:0 0 22px rgba(255,160,50,.65)}
+.energy .lbl{font-size:13px;font-weight:bold;letter-spacing:1.5px;color:#ffb347;margin-top:4px}
+.piles{width:72px;flex:0 0 72px;font-size:14px;line-height:1.65;color:#e8c99a;text-align:center}
+.piles b{color:#fff;font-size:17px}
+.hand{flex:1;display:flex;justify-content:center;gap:9px;min-width:0}
+.card{width:134px;height:198px;border-radius:13px;padding:9px 10px;cursor:pointer;position:relative;color:#241207;background:linear-gradient(165deg,#ffe9c4,#f2c078 60%,#df9a4e);border:3px solid #7a3410;box-shadow:0 8px 18px rgba(0,0,0,.55);transition:transform .12s}
+.card:hover{transform:translateY(-14px)}
+.card.skill{background:linear-gradient(165deg,#d8ecff,#9fc8ea 60%,#6f9fd0);border-color:#274b63}
+.card.power{background:linear-gradient(165deg,#ecd9ff,#c3a0ea 60%,#9a72d0);border-color:#4a2a72}
+.card.unaffordable{filter:grayscale(.75) brightness(.72)}
+.card .cost{position:absolute;top:-11px;left:-11px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:bold;color:#1c0e06;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb347 60%,#e06a12);border:3px solid #7a3410}
+.card .cname{font-size:15px;font-weight:bold;line-height:1.12;min-height:38px;padding-left:22px}
+.card .ctype{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6b3a1a;border-bottom:1.5px solid rgba(107,58,26,.5);padding-bottom:4px;margin-bottom:6px}
+.card .art{height:46px;display:grid;place-items:center;font-size:42px}
+.card .ctext{font-size:13px;line-height:1.32}
+.card .rarity{position:absolute;bottom:7px;right:10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b3a1a}
+.endturn{flex:0 0 118px;height:96px;border-radius:14px;border:3px solid #ffd94d;background:linear-gradient(180deg,#b3231a,#7c150e);color:#fff;font-family:inherit;font-size:21px;font-weight:bold;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.endturn small{display:block;font-size:12.5px;font-weight:normal;margin-top:4px;color:#ffd9a0}
+button.choice{font-family:inherit;cursor:pointer}
+/* ---- overlays: doors / reward / shop / end ---- */
+.panel{position:relative;z-index:4;max-width:880px;margin:8px auto;background:rgba(26,13,7,.94);border:2.5px solid #ffb347;border-radius:16px;padding:20px 26px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.panel h2{font-size:31px;color:#ffb347;margin-bottom:6px}
+.panel p{font-size:16.5px;line-height:1.45;color:#f3e2c7}
+.doors{display:flex;gap:16px;justify-content:center;margin-top:16px}
+.door{width:235px;padding:18px 14px;border-radius:14px;border:3px solid #8a4b21;background:linear-gradient(170deg,#3a1c0e,#241007);color:#f3e2c7;font-size:17px}
+.door:hover{border-color:#ffb347;transform:translateY(-4px)}
+.door .icon{font-size:46px;display:block;margin-bottom:6px}
+.door small{display:block;font-size:13.5px;color:#c9a86a;margin-top:5px;line-height:1.35}
+.rewardcards{display:flex;gap:14px;justify-content:center;margin-top:14px}
+.rewardcards .card{height:205px}
+.skipbtn{margin-top:14px;padding:9px 26px;border-radius:10px;border:2px solid #8a4b21;background:#2c130c;color:#ffd9a0;font-size:16px}
+.scoretable{margin:14px auto 4px;border-collapse:collapse;font-size:17px}
+.scoretable td{padding:4px 18px;text-align:left}
+.scoretable td.n{text-align:right;font-weight:bold;color:#ffb347}
+.scoretable tr.total td{border-top:2.5px solid #ffb347;font-size:23px;font-weight:bold;color:#fff}
+.decklist{font-size:14px;line-height:1.6;color:#e8c99a;max-width:760px;margin:10px auto 0}
+@media (max-width:1100px){.card{width:132px}.foe,.hero{width:175px}}
