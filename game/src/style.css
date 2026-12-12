@@ -21,13 +21,22 @@ html,body{height:100%;overflow:hidden;background:#160d0a;font-family:Georgia,'Ti
 #topbar .spacer{flex:1}
 .pill{border:1.5px solid #8a4b21;border-radius:999px;padding:3px 13px;background:#2c130c;white-space:nowrap}
 .pill.hp{color:#ff9a8a}.pill.gold{color:#ffd94d}
-#stage{flex:1;position:relative;padding:14px 22px 6px;overflow:hidden}
-#stage:before{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));pointer-events:none}
+#stage{flex:1;position:relative;padding:14px 22px 6px;overflow:hidden;background:
+ radial-gradient(340px 200px at 18% 62%,rgba(255,140,46,.28),transparent 70%),
+ radial-gradient(420px 240px at 78% 55%,rgba(255,90,40,.22),transparent 70%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 92px),
+ linear-gradient(180deg,#3d1a0e 0%,#2c130c 55%,#1c0d07 100%)}
+#stage:before{content:"";position:absolute;inset:auto 0 0 0;height:150px;background:
+ repeating-linear-gradient(90deg,rgba(255,180,90,.13) 0 2px,transparent 2px 74px),
+ linear-gradient(180deg,transparent,rgba(0,0,0,.62));pointer-events:none}
+.backdrop{position:absolute;inset:0;z-index:1;pointer-events:none}
+.impact{position:absolute;z-index:5;font-size:30px;font-weight:bold;color:#ffe9a8;text-shadow:0 2px 0 #7c150e,0 0 18px rgba(255,140,46,.9);transform:rotate(-7deg)}
+.impact small{display:block;font-size:15px;color:#ffb347;text-align:center}
 .bankbanner{position:relative;z-index:3;text-align:center;font-size:21px;font-weight:bold;letter-spacing:.4px;color:#1c0e06;background:linear-gradient(90deg,#ff8c2e,#ffc44d,#ff8c2e);border-radius:10px;padding:7px 10px;box-shadow:0 4px 18px rgba(255,140,46,.45)}
 .bankbanner small{display:block;font-size:13px;font-weight:normal}
-.arena{position:relative;z-index:2;display:flex;align-items:flex-end;gap:26px;margin-top:16px}
+.arena{position:relative;z-index:2;display:flex;align-items:flex-end;gap:20px;margin-top:8px}
 .hero{width:215px;text-align:center}
-.hero svg{width:168px;height:192px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.hero svg{width:196px;height:216px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
 .hero .name{font-size:19px;font-weight:bold;color:#ffd9a0}
 .bar{height:20px;border:2px solid #0d0603;border-radius:6px;background:#3a1512;overflow:hidden;position:relative;margin-top:5px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#c93b2e,#ff7a4d)}
@@ -38,7 +47,7 @@ html,body{height:100%;overflow:hidden;background:#160d0a;font-family:Georgia,'Ti
 .chip.good{background:#2e4d1e;color:#c9f0ae;border-color:#7ab85a}
 .foes{flex:1;display:flex;justify-content:center;gap:30px;align-items:flex-end}
 .foe{width:215px;text-align:center;cursor:pointer}
-.foe svg{width:158px;height:182px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+.foe svg{width:188px;height:208px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
 .foe.dead{opacity:.25;filter:grayscale(1)}
 .foe .name{font-size:18px;font-weight:bold;color:#ffe2b8}
 .intent{display:inline-block;font-size:19px;font-weight:bold;color:#fff;background:#b3231a;border:2.5px solid #ffd94d;border-radius:10px;padding:5px 14px;box-shadow:0 0 14px rgba(255,60,40,.55);margin-bottom:4px}
@@ -62,7 +71,10 @@ html,body{height:100%;overflow:hidden;background:#160d0a;font-family:Georgia,'Ti
 .card .cost{position:absolute;top:-11px;left:-11px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:bold;color:#1c0e06;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb347 60%,#e06a12);border:3px solid #7a3410}
 .card .cname{font-size:15px;font-weight:bold;line-height:1.12;min-height:38px;padding-left:22px}
 .card .ctype{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:#6b3a1a;border-bottom:1.5px solid rgba(107,58,26,.5);padding-bottom:4px;margin-bottom:6px}
-.card .art{height:46px;display:grid;place-items:center;font-size:42px}
+.card .art{height:52px;display:grid;place-items:center;font-size:40px;border-radius:8px;border:1.5px solid rgba(107,58,26,.55);
+ background:radial-gradient(circle at 50% 78%,rgba(255,170,60,.95),rgba(190,80,25,.75) 46%,rgba(70,30,12,.9) 78%);color:#ffe9a8;text-shadow:0 2px 6px #000}
+.card.skill .art{background:radial-gradient(circle at 50% 78%,rgba(170,220,255,.95),rgba(70,130,190,.8) 48%,rgba(20,45,80,.92) 80%)}
+.card.power .art{background:radial-gradient(circle at 50% 78%,rgba(230,200,255,.95),rgba(150,100,220,.8) 48%,rgba(55,30,95,.92) 80%)}
 .card .ctext{font-size:13px;line-height:1.32}
 .card .rarity{position:absolute;bottom:7px;right:10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b3a1a}
 .endturn{flex:0 0 118px;height:96px;border-radius:14px;border:3px solid #ffd94d;background:linear-gradient(180deg,#b3231a,#7c150e);color:#fff;font-family:inherit;font-size:21px;font-weight:bold;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.5)}

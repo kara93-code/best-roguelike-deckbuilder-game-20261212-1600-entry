@@ -36,8 +36,42 @@ function heroArt() {
     <circle cx="169" cy="74" r="12" fill="#ffb347"/>
     <circle cx="169" cy="74" r="6" fill="#ffe9a8"/>
     <path d="M74 108 L44 140" stroke="#e8c99a" stroke-width="11" stroke-linecap="round"/>
+    <path d="M84 92 L74 196 M116 92 L126 196" stroke="#5a2413" stroke-width="5"/>
+    <path d="M76 78 Q100 94 124 78 L120 96 Q100 108 80 96 Z" fill="#b3231a"/>
+    <rect x="72" y="140" width="56" height="11" fill="#3a1c0e"/><rect x="92" y="138" width="16" height="15" fill="#ffd94d"/>
+    <circle cx="169" cy="74" r="24" fill="rgba(255,170,60,.35)"/>
   </svg>`;
 }
+
+function backdropArt() {
+  // The Ember Vault arena: arched kiln doors, hanging lanterns, banners
+  // and drifting embers, so the middle of the frame is a place, not a void.
+  const lantern = (x, y, r) => `<line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#6b3a1a" stroke-width="3"/><circle cx="${x}" cy="${y + r}" r="${r}" fill="#ffb347" opacity=".9"/><circle cx="${x}" cy="${y + r}" r="${r * 0.45}" fill="#ffe9a8"/>`;
+  const arch = (x, w, h) => `<path d="M${x} 420 L${x} ${420 - h + w / 2} Q${x + w / 2} ${420 - h - w / 2} ${x + w} ${420 - h + w / 2} L${x + w} 420 Z" fill="rgba(0,0,0,.34)" stroke="rgba(255,180,90,.35)" stroke-width="4"/>`;
+  const embers = Array.from({length: 42}, (_, i) => {
+    const x = (i * 173) % 1040 + 10, y = (i * 97) % 380 + 30, r = 1.6 + (i % 4);
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb347" opacity="${0.35 + (i % 5) * 0.13}"/>`;
+  }).join('');
+  return `<svg class="backdrop" viewBox="0 0 1060 440" preserveAspectRatio="none" aria-hidden="true">
+    ${arch(40, 190, 330)}${arch(300, 230, 380)}${arch(610, 230, 380)}${arch(880, 170, 320)}
+    <circle cx="725" cy="215" r="86" fill="none" stroke="rgba(255,201,77,.5)" stroke-width="10"/>
+    <circle cx="725" cy="215" r="58" fill="rgba(255,140,46,.14)" stroke="rgba(255,180,90,.4)" stroke-width="5"/>
+    <path d="M725 129 L725 301 M639 215 L811 215" stroke="rgba(255,201,77,.45)" stroke-width="8"/>
+    <path d="M120 0 L120 118 L152 96 L184 118 L184 0 Z" fill="#7c150e" opacity=".85"/>
+    <path d="M892 0 L892 118 L924 96 L956 118 L956 0 Z" fill="#274b63" opacity=".85"/>
+    <text x="152" y="72" text-anchor="middle" font-size="34" fill="#ffd94d">🔥</text>
+    <text x="924" y="72" text-anchor="middle" font-size="34" fill="#ffd94d">♛</text>
+    ${lantern(255, 54, 17)}${lantern(530, 34, 21)}${lantern(820, 60, 15)}${lantern(70, 96, 12)}${lantern(1000, 90, 12)}
+    ${embers}
+    <ellipse cx="530" cy="428" rx="500" ry="26" fill="rgba(0,0,0,.45)"/>
+  </svg>`;
+}
+function impactHtml(run) {
+  if (!run.lastPayoff) return '';
+  const p = run.lastPayoff;
+  return `<div class="impact" style="right:31%;top:118px">+${p.bonus}<small>EMBER BANK PAID</small></div>`;
+}
+
 function intentText(foe) {
   const m = foe.moves[foe.moveIdx % foe.moves.length];
   const str = foe.str ? ` +${foe.str}` : '';
@@ -137,7 +171,7 @@ export function render(run, targetIdx) {
   const f = run.fight;
   let stage = '';
   if (run.phase === 'fight' && f) {
-    stage = `${bankBanner(run)}
+    stage = `${backdropArt()}${bankBanner(run)}${impactHtml(run)}
       <div class="arena">${heroBlock(run)}<div class="foes">${f.foes.map((foe, i) => foeBlock(run, foe, i)).join('')}</div></div>
       ${logHtml(run)}`;
   } else if (run.phase === 'doors') {
