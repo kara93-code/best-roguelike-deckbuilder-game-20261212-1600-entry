@@ -40,6 +40,9 @@ function heroArt() {
     <path d="M76 78 Q100 94 124 78 L120 96 Q100 108 80 96 Z" fill="#b3231a"/>
     <rect x="72" y="140" width="56" height="11" fill="#3a1c0e"/><rect x="92" y="138" width="16" height="15" fill="#ffd94d"/>
     <circle cx="169" cy="74" r="24" fill="rgba(255,170,60,.35)"/>
+    <circle cx="91" cy="56" r="4" fill="#2b1608"/><circle cx="109" cy="56" r="4" fill="#2b1608"/>
+    <path d="M92 68 Q100 73 108 68" stroke="#2b1608" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M74 44 Q100 22 126 44 L126 34 Q100 14 74 34 Z" fill="#3a1c0e"/>
   </svg>`;
 }
 
@@ -47,10 +50,10 @@ function backdropArt() {
   // The Ember Vault arena: arched kiln doors, hanging lanterns, banners
   // and drifting embers, so the middle of the frame is a place, not a void.
   const lantern = (x, y, r) => `<line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#6b3a1a" stroke-width="3"/><circle cx="${x}" cy="${y + r}" r="${r}" fill="#ffb347" opacity=".9"/><circle cx="${x}" cy="${y + r}" r="${r * 0.45}" fill="#ffe9a8"/>`;
-  const arch = (x, w, h) => `<path d="M${x} 420 L${x} ${420 - h + w / 2} Q${x + w / 2} ${420 - h - w / 2} ${x + w} ${420 - h + w / 2} L${x + w} 420 Z" fill="rgba(0,0,0,.34)" stroke="rgba(255,180,90,.35)" stroke-width="4"/>`;
+  const arch = (x, w, h) => `<path d="M${x} 420 L${x} ${420 - h + w / 2} Q${x + w / 2} ${420 - h - w / 2} ${x + w} ${420 - h + w / 2} L${x + w} 420 Z" fill="rgba(0,0,0,.34)" stroke="rgba(255,180,90,.22)" stroke-width="4"/>`;
   const embers = Array.from({length: 42}, (_, i) => {
     const x = (i * 173) % 1040 + 10, y = (i * 97) % 380 + 30, r = 1.6 + (i % 4);
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb347" opacity="${0.35 + (i % 5) * 0.13}"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb347" opacity="${0.16 + (i % 5) * 0.07}"/>`;
   }).join('');
   return `<svg class="backdrop" viewBox="0 0 1060 440" preserveAspectRatio="none" aria-hidden="true">
     ${arch(40, 190, 330)}${arch(300, 230, 380)}${arch(610, 230, 380)}${arch(880, 170, 320)}
@@ -83,6 +86,16 @@ function intentText(foe) {
   return { t:`✦ HEX — your strikes −25%`, cls:'buff' };
 }
 const CARD_ART = { Attack:'⚔', Skill:'🛡', Power:'✦' };
+// Synergy role, read off the card text: the deckbuilding decision (bank,
+// keep, spend) is visible on every card, not buried in rules text.
+function synergyTag(c) {
+  const t = c.text.toLowerCase();
+  if (t.includes('keeps the bank') || t.includes('keep the bank')) return '<span class="syn keep">● KEEP BANK</span>';
+  if (t.includes('per ember') || t.includes('empty the bank') || t.includes('spends ember')) return '<span class="syn spend">◆ SPEND BANK</span>';
+  if (t.includes('bank')) return '<span class="syn bank">▲ BANKS EMBER</span>';
+  if (t.includes('block')) return '<span class="syn guard">■ GUARD</span>';
+  return '';
+}
 export function cardHtml(run, id, idx, clickable) {
   const c = cardNumbers(run, id);
   const afford = !run.fight || c.cost <= run.fight.energy;
@@ -91,11 +104,17 @@ export function cardHtml(run, id, idx, clickable) {
     <div class="cname">${esc(c.name)}</div>
     <div class="ctype">${c.type}${c.exhaust ? ' · exhaust' : ''}</div>
     <div class="art">${CARD_ART[c.type]}</div>
-    <div class="ctext">${esc(c.text)}</div>
+    <div class="ctext">${esc(c.text)}</div>${synergyTag(c)}
     <div class="rarity">${c.rarity}</div>
   </div>`;
 }
 
+function deckMix(run) {
+  // The built deck at a glance: type split + how many cards play the bank.
+  const by = { Attack: 0, Skill: 0, Power: 0 }; let bankCards = 0;
+  for (const id of run.deck) { const c = cardNumbers(run, id); by[c.type]++; if (synergyTag(c)) bankCards++; }
+  return `⚔ ${by.Attack} · 🛡 ${by.Skill} · ✦ ${by.Power} · <b>${bankCards} bank cards</b>`;
+}
 function renderRail(run) {
   const rooms = ROAD.map((r, i) => {
     const kind = r.doors.length === 1 ? r.doors[0] : r.doors.join('/');
@@ -109,7 +128,7 @@ function renderRail(run) {
   $('rail').innerHTML = `
     <h1>EMBERBANK</h1>
     <div class="tag">Unspent energy banks as Ember.<br>Your next strike spends the bank: <b>+3 damage per Ember</b>.</div>
-    <div class="counts">36 cards · 15 rooms · 9 foes · 3 bosses<br>Deck <b>${run.deck.length} cards</b> · Act ${ROAD[Math.min(run.room, 14)].act} of 3</div>
+    <div class="counts">36 cards · 15 rooms · 9 foes · 3 bosses<br>Deck <b>${run.deck.length} cards</b> · Act ${ROAD[Math.min(run.room, 14)].act} of 3<br>${deckMix(run)}</div>
     <div class="road">${rooms}</div>
     <div class="relics">${relics}</div>`;
 }
